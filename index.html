@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Digital Interativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Burgers & Co.</h1>
+        <p>Monte seu carrinho e envie o pedido direto para o nosso WhatsApp!</p>
+    </header>
+
+    <div class="container">
+        <!-- Barra Filtro de Categorias -->
+        <div class="categorias-container">
+            <button class="btn-categoria ativa" data-categoria="todos">Todos</button>
+            <button class="btn-categoria" data-categoria="burgers">Hambúrgueres</button>
+            <button class="btn-categoria" data-categoria="bebidas">Bebidas</button>
+        </div>
+
+        <!-- Grade onde o JS injeta os produtos -->
+        <main id="grade-produtos" class="grade-produtos"></main>
+    </div>
+
+    <!-- Barra Inferior do Carrinho (Inicia Invisível) -->
+    <div id="barra-carrinho" class="barra-carrinho oculto">
+        <div class="texto-carrinho">
+            <span id="carrinho-qtd">0 itens</span>
+            <span id="carrinho-total">Total: R$ 0,00</span>
+        </div>
+        <button id="btn-abrir-modal">Fechar Pedido 🛒</button>
+    </div>
+
+    <!-- Janela Modal para Coleta de Endereço -->
+    <div id="modal-pedido" class="modal-fundo oculto">
+        <div class="modal-card">
+            <h2>Dados de Entrega</h2>
+            <form id="form-finalizar">
+                <div class="campo-grupo">
+                    <label>Seu Nome:</label>
+                    <input type="text" id="nome-cliente" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="campo-grupo">
+                    <label>Endereço Completo:</label>
+                    <input type="text" id="endereco-cliente" placeholder="Rua, número, bairro e referência" required>
+                </div>
+                <div class="modal-acoes">
+                    <button type="button" id="btn-cancelar" class="btn-voltar">Voltar</button>
+                    <button type="submit" class="btn-confirmar">Enviar Pedido 🚀</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
